@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tetris-ui
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: tetris-ui
+  template:
+    metadata:
+      labels:
+        app: tetris-ui
+    spec:
+      containers:
+      - name: tetris-ui
+        image: nginx:1.27-alpine
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: ui
+          mountPath: /usr/share/nginx/html/index.html
+          subPath: index.html
+        - name: ui
+          mountPath: /usr/share/nginx/html/styles.css
+          subPath: styles.css
+        - name: ui
+          mountPath: /usr/share/nginx/html/app.js
+          subPath: app.js
+      volumes:
+      - name: ui
+        configMap:
+          name: tetris-ui
